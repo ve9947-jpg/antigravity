@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KU Assignment Manager (Web)</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar: Course Lists (Left Pane) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-circle">KU</div>
+        <div class="brand-text">
+          <h1>고려대학교</h1>
+          <span>과제 일정 관리기 (Web)</span>
+        </div>
+      </div>
+      
+      <div class="sidebar-menu">
+        <button id="btn-all-courses" class="menu-item active">
+          <span class="icon">📅</span>
+          <span class="label">전체 과제</span>
+          <span id="all-count-badge" class="badge">0</span>
+        </button>
+      </div>
+
+      <div class="course-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 8px;">
+          <h2 style="margin: 0; font-size: 11px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">내 과목 목록</h2>
+          <button id="btn-refresh-courses" class="btn-icon" style="width: 24px; height: 24px; font-size: 12px;" title="과목 목록 새로고침">🔄</button>
+        </div>
+        <div id="course-list" class="course-list">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sync-status">
+          <span class="status-indicator online" style="background-color: var(--ku-gold); box-shadow: 0 0 6px var(--ku-gold);"></span>
+          <span>로컬 브라우저 저장소 연동</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area: Assignment List (Center Pane) -->
+    <main class="main-content">
+      <header class="content-header">
+        <div class="title-section">
+          <h2 id="selected-filter-title">전체 과제</h2>
+          <p id="selected-course-info" class="subtext">모든 과목의 과제 일정을 확인합니다.</p>
+        </div>
+        <div class="action-section">
+          <button id="btn-open-add-panel" class="btn btn-primary">
+            <span class="icon">+</span> 새 과제 등록
+          </button>
+        </div>
+      </header>
+
+      <!-- Status Filters Tabs -->
+      <section class="filters-bar">
+        <div class="tabs">
+          <button id="tab-all" class="tab-btn active" data-filter="all">
+            전체 <span id="count-all" class="tab-badge">0</span>
+          </button>
+          <button id="tab-pending" class="tab-btn" data-filter="pending">
+            진행 중 <span id="count-pending" class="tab-badge">0</span>
+          </button>
+          <button id="tab-completed" class="tab-btn" data-filter="completed">
+            완료됨 <span id="count-completed" class="tab-badge">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Assignments List -->
+      <section class="assignment-section">
+        <div id="assignment-list" class="assignment-list">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Slide-out Side Panel: Add Assignment (Right Pane) -->
+    <aside id="add-assignment-panel" class="add-panel hidden">
+      <div class="panel-header">
+        <h3>새 과제 등록</h3>
+        <button id="btn-close-add-panel" class="btn-close">&times;</button>
+      </div>
+      
+      <form id="add-assignment-form" class="add-form" novalidate>
+        <div class="form-group">
+          <label for="form-course-select">과목 선택 <span class="required">*</span></label>
+          <select id="form-course-select" required>
+            <option value="" disabled selected>과목을 선택하세요</option>
+            <!-- Dynamically populated from courses list -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="form-title">과제 제목 <span class="required">*</span></label>
+          <input type="text" id="form-title" placeholder="예: 중간대체 보고서 제출" required>
+        </div>
+
+        <div class="form-group">
+          <label for="form-deadline">마감 일시 <span class="required">*</span></label>
+          <input type="datetime-local" id="form-deadline" required>
+        </div>
+
+        <div class="form-group">
+          <label for="form-content">과제 내용 / 참고사항</label>
+          <textarea id="form-content" rows="6" placeholder="과제 세부 설명이나 마감 링크, 채점 기준 등을 적어주세요."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-add" class="btn btn-secondary">취소</button>
+          <button type="submit" id="btn-submit-assignment" class="btn btn-primary">등록하기</button>
+        </div>
+      </form>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
